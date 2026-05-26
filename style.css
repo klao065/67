@@ -1,0 +1,349 @@
+/* ==================== 1. ตั้งค่าพื้นฐานธีมสีพาสเทลขอบแดง ==================== */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #fce4ec; 
+    font-family: 'Itim', cursive;
+    color: #b71c1c; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* โครงสร้างหน้าเว็บหลัก */
+.page-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* หัวใจสำคัญ: เมื่อหน้าไหนแสดงผล (ไม่มีคลาส .hidden) ให้เล่นอนิเมชันเลื่อนเฟดขึ้นมาสวยๆ */
+.page-content:not(.hidden) {
+    animation: smoothPageIn 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* ซ่อนหน้าเว็บที่ไม่เลือก */
+.page-content.hidden {
+    display: none !important;
+}
+
+/* คีย์เฟรมสั่งให้ค่อยๆ จางพ่นลอยขึ้นมาจากด้านล่าง */
+@keyframes smoothPageIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* ลอยขึ้นมาจากระยะ 30px */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== 2. เมนูด้านบน (Navbar) ==================== */
+.navbar {
+    margin-top: 25px;
+    background-color: white;
+    border: 3px solid #b71c1c;
+    border-radius: 40px;
+    padding: 8px 16px;
+    display: flex;
+    gap: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    z-index: 100;
+}
+.nav-item {
+    color: #b71c1c;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); /* แถบสีเมนูจะขยับนุ่มๆ */
+}
+.nav-item.active, .nav-item:hover {
+    background-color: #b71c1c;
+    color: white;
+    transform: scale(1.05); /* เมนูขยายใหญ่นิดหน่อยเวลาเลือก */
+}
+
+.header-section {
+    margin-top: 30px;
+    text-align: center;
+}
+.header-section h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+/* ==================== 3. สไตล์หน้าแรก (หน้าแนะนำเบอร์ 67) ==================== */
+.main-content {
+    display: flex;
+    width: 95%;
+    max-width: 1200px;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin-top: 50px;
+    gap: 20px;
+}
+.side-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ดีไซน์ปุ่มหมายเลข 6 และ 7 */
+.badge-container {
+    background-color: white;
+    border: 3px solid #b71c1c;
+    border-radius: 50px;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: bold;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.badge-container:hover {
+    transform: scale(1.05);
+    background-color: #fff1f3;
+}
+.badge-container .number {
+    font-size: 35px;
+}
+
+/* กล่องข้อมูลนโยบายใต้ปุ่ม (เลื่อนสไลด์ลงตอนคลิก) */
+.side-info-box {
+    background-color: white;
+    border: 4px solid #b71c1c;
+    border-radius: 20px;
+    padding: 20px;
+    width: 280px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    animation: slideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* อนิเมชันเด้งดึ๋งน่ารักๆ */
+}
+.side-info-box.hidden {
+    display: none;
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.side-info-box h3 {
+    text-align: center;
+    font-size: 22px;
+    margin: 0 0 12px 0;
+    border-bottom: 2px dashed #f8bbd0;
+    padding-bottom: 8px;
+}
+.side-info-box ul { list-style: none; padding: 0; margin: 0; }
+.side-info-box li { padding: 8px 0; border-bottom: 1px solid #fce4ec; font-size: 17px; }
+.side-info-box li:last-child { border-bottom: none; }
+
+/* รูปตรงกลางหน้าแรก */
+.center-section {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.photo-frame {
+    width: 280px;
+    height: 380px;
+    border: 4px solid #b71c1c;
+    border-radius: 140px 140px 0 0; 
+    overflow: hidden;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.candidate-photo {
+    max-height: 95%;
+    max-width: 100%;
+    object-fit: contain;
+}
+.photo-caption {
+    margin-top: 15px;
+    font-size: 22px;
+}
+
+/* ==================== 4. สไตล์หน้าที่ 2 (ตารางรายชื่อและกล่องออโต้) ==================== */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 25px;
+    width: 92%;
+    max-width: 1200px;
+    margin: 50px 0;
+    align-items: start; 
+}
+
+/* เพิ่มลูกเล่นให้กล่องรายชื่อค่อยๆ ลอยขึ้นมาแบบเยื้องเวลากัน (Stagger Effect) เพื่อความหรูหรา */
+.grid-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    opacity: 0;
+    animation: itemPopIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+/* สั่งให้แต่ละกล่องดีเลย์เวลาขึ้นไม่เท่ากัน จะได้ดูเลื่อนๆ ลอยๆ ต่อเนื่องกัน */
+.grid-item:nth-child(1) { animation-delay: 0.05s; }
+.grid-item:nth-child(2) { animation-delay: 0.1s; }
+.grid-item:nth-child(3) { animation-delay: 0.15s; }
+.grid-item:nth-child(4) { animation-delay: 0.2s; }
+.grid-item:nth-child(5) { animation-delay: 0.25s; }
+.grid-item:nth-child(n+6) { animation-delay: 0.3s; } /* แถวที่สองลอยตามมา */
+
+@keyframes itemPopIn {
+    from { opacity: 0; transform: scale(0.9) translateY(15px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* กล่องใส่รูปสี่เหลี่ยมจัตุรัสปรับขนาดอัตโนมัติ */
+.candidate-box {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+/* เวลาเอาเมาส์ชี้ให้กล่องรูปยกตัวขึ้นนิดหน่อย */
+.grid-item:hover .candidate-box {
+    transform: translateY(-5px);
+}
+
+.candidate-box.has-photo { background-color: white; border: 4px solid #b71c1c; }
+.candidate-box.empty-box { background-color: #e0e0e0; border: 3px solid #b0bec5; }
+
+.candidate-photo-grid {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* กล่องแสดงรายละเอียดใต้รูป */
+.candidate-details {
+    margin-top: 12px;
+    width: 100%;
+    background-color: white;
+    border: 3px solid #b71c1c;
+    border-radius: 16px;
+    padding: 12px 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+    height: auto; 
+}
+
+/* .member-number {
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    background-color: #b71c1c;
+    padding: 2px 12px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+} */
+.member-name {
+    font-size: 17px;
+    font-weight: bold;
+    color: #b71c1c;
+    margin: 4px 0;
+    word-break: break-word; 
+    line-height: 1.2;
+}
+.member-role {
+    font-size: 14px;
+    color: #666;
+    margin: 2px 0 0 0;
+    word-break: break-word;
+}
+
+/* ==================== 5. ปรับแต่งการแสดงผลบนหน้าจอมือถือ ==================== */
+@media (max-width: 950px) {
+    .grid-container { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 768px) {
+    .navbar { gap: 5px; }
+    .nav-item { font-size: 15px; padding: 6px 12px; }
+    
+    .main-content { flex-direction: column; align-items: center; margin-top: 20px; }
+    .side-section { width: 100%; margin-bottom: 20px; }
+    .center-section { order: -1; margin-bottom: 25px; }
+    .side-info-box { width: 85%; }
+}
+@media (max-width: 650px) {
+    .grid-container { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .member-name { font-size: 15px; }
+    .member-role { font-size: 12px; }
+}
+.slogan-container {
+    text-align: center;
+    margin-top: -10px; /* ขยับขึ้นไปชิดหัวข้อด้านบนนิดหน่อย */
+    margin-bottom: 30px; /* เว้นระยะห่างก่อนถึงปุ่ม/รูป */
+    animation: fadeIn Slogan 1s ease-out; /* เพิ่มอนิเมชันให้เฟดขึ้นมา */
+}
+
+.main-slogan {
+    font-size: 26px;
+    font-weight: bold;
+    color: #b71c1c; /* สีแดงเข้มตามธีม */
+    margin: 0;
+}
+
+.sub-slogan {
+    font-size: 18px;
+    color: #ff5252; /* สีแดงอ่อนลงนิดหน่อย */
+    margin: 5px 0 0 0;
+}
+
+@keyframes fadeInSlogan {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ==================== เอฟเฟกต์ฝนตัวเลข 67 ==================== */
+#rain-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* เพื่อให้ยังสามารถกดปุ่มและลิงก์ต่างๆ บนหน้าเว็บได้ตามปกติ */
+    z-index: -1; /* ซ่อนตัวเลขไว้ด้านหลังเนื้อหาข้อความ */
+    overflow: hidden;
+}
+
+.rain-drop {
+    position: absolute;
+    color: #b71c1c; /* ใช้สีแดงเข้มพาสเทลตามธีมหลักของโรงเรียน */
+    font-weight: bold;
+    font-family: 'Itim', cursive;
+    user-select: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-5vh);
+    }
+    100% {
+        transform: translateY(105vh);
+    }
+}
